@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkEase | Smart Parking Bengaluru</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="brand">
+        <span class="brand-icon">🅿️</span>
+        <span>Park<span>Ease</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#parking">Find Parking</a>
+        <a href="#booking-dashboard">Bookings</a>
+        <a href="#features">Features</a>
+
+        <button class="nav-booking-btn" onclick="openReservations()">
+            My Bookings
+        </button>
+        <button class="nav-booking-btn auth-nav-btn" id="authButton" onclick="openAuthModal()">
+            Sign in
+        </button>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            🚗 Smart Parking for Bengaluru
+        </div>
+
+        <h1>
+            Find Parking.
+            <br>
+            <span>Park Smarter.</span>
+        </h1>
+
+        <p>
+            Discover convenient and secure parking spaces
+            near malls, lakes, parks, tech parks, hospitals
+            and Bengaluru Airport.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#parking" class="primary-btn">
+                Find Parking
+                <span>→</span>
+            </a>
+
+            <button
+                class="secondary-btn"
+                onclick="scrollToBookings()"
+            >
+                View Bookings
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-wrapper">
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📍</div>
+
+            <div>
+                <strong id="totalLocations">0</strong>
+                <span>Locations</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon green">🅿️</div>
+
+            <div>
+                <strong id="totalAvailable">0</strong>
+                <span>Available Spaces</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon orange">⭐</div>
+
+            <div>
+                <strong>4.8</strong>
+                <span>Average Rating</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon purple">🔐</div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Secure Parking</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PARKING ================= -->
+
+<main>
+
+<section class="parking-section" id="parking">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                FIND PARKING
+            </span>
+
+            <h2>
+                Popular Parking Locations
+            </h2>
+
+            <p>
+                Choose a convenient parking location
+                anywhere across Bengaluru.
+            </p>
+
+        </div>
+
+        <div class="location-tag">
+            📍 Bengaluru, Karnataka
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="filter-panel">
+
+        <div class="search-container">
+
+            <span>🔍</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search location, area or parking..."
+            >
+
+        </div>
+
+
+        <select id="typeFilter">
+
+            <option value="all">
+                All Types
+            </option>
+
+            <option value="Mall">
+                🛍️ Malls
+            </option>
+
+            <option value="Park">
+                🌳 Parks
+            </option>
+
+            <option value="Lake">
+                🌊 Lakes
+            </option>
+
+            <option value="Tech Park">
+                💻 Tech Parks
+            </option>
+
+            <option value="Hospital">
+                🏥 Hospitals
+            </option>
+
+            <option value="Airport">
+                ✈️ Airport
+            </option>
+
+        </select>
+
+
+        <select id="priceFilter">
+
+            <option value="all">
+                Any Price
+            </option>
+
+            <option value="30">
+                Under ₹30
+            </option>
+
+            <option value="50">
+                Under ₹50
+            </option>
+
+            <option value="100">
+                Under ₹100
+            </option>
+
+        </select>
+
+
+        <select id="sortFilter">
+
+            <option value="default">
+                Sort By
+            </option>
+
+            <option value="priceLow">
+                Price: Low to High
+            </option>
+
+            <option value="priceHigh">
+                Price: High to Low
+            </option>
+
+            <option value="available">
+                Most Available
+            </option>
+
+            <option value="rating">
+                Highest Rated
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- CARDS -->
+
+    <div
+        class="parking-grid"
+        id="parkingGrid"
+    ></div>
+
+</section>
+
+
+<!-- ================= BOOKING SUMMARY ================= -->
+
+<section
+    class="booking-dashboard"
+    id="booking-dashboard"
+>
+
+    <div class="section-heading centered">
+
+        <span class="section-label">
+            YOUR PARKING
+        </span>
+
+        <h2>
+            Booking Summary & History
+        </h2>
+
+        <p>
+            Manage your upcoming and previous parking reservations.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="booking-summary">
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+                📅
+            </div>
+
+            <div>
+                <strong id="upcomingCount">
+                    0
+                </strong>
+
+                <span>
+                    Upcoming Bookings
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+                ✅
+            </div>
+
+            <div>
+                <strong id="bookingCount">
+                    0
+                </strong>
+
+                <span>
+                    Total Bookings
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-icon orange">
+                ₹
+            </div>
+
+            <div>
+                <strong id="totalSpent">
+                    ₹0
+                </strong>
+
+                <span>
+                    Total Spent
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY -->
+
+    <div class="history-box">
+
+        <div class="history-heading">
+
+            <div>
+                <h3>
+                    Booking History
+                </h3>
+
+                <p>
+                    Your ParkEase reservations
+                </p>
+            </div>
+
+            <button
+                class="clear-btn"
+                onclick="clearBookingHistory()"
+            >
+                Clear History
+            </button>
+
+        </div>
+
+
+        <div id="bookingHistory"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section
+    class="features-section"
+    id="features"
+>
+
+    <div class="section-heading centered">
+
+        <span class="section-label">
+            WHY PARKEASE
+        </span>
+
+        <h2>
+            Parking Made Simple
+        </h2>
+
+        <p>
+            Everything you need for a stress-free parking experience.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔎
+            </div>
+
+            <h3>
+                Easy Search
+            </h3>
+
+            <p>
+                Quickly find parking locations
+                near your destination.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Quick Booking
+            </h3>
+
+            <p>
+                Reserve your parking space
+                before reaching your destination.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔐
+            </div>
+
+            <h3>
+                Secure Parking
+            </h3>
+
+            <p>
+                Find reliable and secure
+                parking spaces.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                💳
+            </div>
+
+            <h3>
+                Transparent Pricing
+            </h3>
+
+            <p>
+                Know your parking cost before
+                confirming your reservation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= BOOKING MODAL ================= -->
+
+<div class="modal-overlay" id="authModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal('authModal')" aria-label="Close">×</button>
+        <div class="modal-icon">🔐</div>
+        <h2 id="authTitle">Sign in to ParkEase</h2>
+        <p class="modal-description">Your bookings are private to your account.</p>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="emailAuthTab" onclick="setAuthMode('email')">Email</button>
+            <button type="button" class="auth-tab" id="phoneAuthTab" onclick="setAuthMode('phone')">Phone OTP</button>
+        </div>
+
+        <form id="emailAuthForm">
+            <label for="authEmail">Email address</label>
+            <input type="email" id="authEmail" autocomplete="email" required>
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" autocomplete="current-password" minlength="6" required>
+            <button class="confirm-button" type="submit" id="emailAuthSubmit">Sign in</button>
+            <button class="auth-switch" type="button" id="emailAuthSwitch" onclick="toggleEmailAuthMode()">Create an account</button>
+        </form>
+
+        <form id="phoneAuthForm" hidden>
+            <label for="authPhone">Phone number (include country code)</label>
+            <input type="tel" id="authPhone" autocomplete="tel" placeholder="+14155552671" required>
+            <div id="phoneOtpField" hidden>
+                <label for="authOtp">SMS verification code</label>
+                <input type="text" id="authOtp" inputmode="numeric" autocomplete="one-time-code">
+            </div>
+            <button class="confirm-button" type="submit" id="phoneAuthSubmit">Send verification code</button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status"></p>
+    </div>
+</div>
+
+<div
+    class="modal-overlay"
+    id="bookingModal"
+>
+
+    <div class="modal">
+
+        <button
+            class="modal-close"
+            onclick="closeModal('bookingModal')"
+        >
+            ×
+        </button>
+
+        <div class="modal-icon">
+            🅿️
+        </div>
+
+        <h2>
+            Reserve Parking
+        </h2>
+
+        <p
+            class="modal-location"
+            id="bookingLocation"
+        ></p>
+
+
+        <input
+            type="hidden"
+            id="selectedSpotId"
+        >
+
+
+        <label for="bookingDate">
+            Parking Date
+        </label>
+
+        <input
+            type="date"
+            id="bookingDate"
+        >
+
+
+        <label for="bookingTime">
+            Start Time
+        </label>
+
+        <input
+            type="time"
+            id="bookingTime"
+        >
+
+
+        <label for="bookingDuration">
+            Duration
+        </label>
+
+        <select id="bookingDuration">
+
+            <option value="1">
+                1 Hour
+            </option>
+
+            <option value="2">
+                2 Hours
+            </option>
+
+            <option value="3">
+                3 Hours
+            </option>
+
+            <option value="4">
+                4 Hours
+            </option>
+
+            <option value="6">
+                6 Hours
+            </option>
+
+            <option value="8">
+                8 Hours
+            </option>
+
+        </select>
+
+
+        <div
+            class="booking-total"
+            id="bookingTotal"
+        >
+            Total: ₹0
+        </div>
+
+
+        <button
+            class="confirm-button"
+            onclick="confirmBooking()"
+        >
+            Confirm Booking
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MY BOOKINGS MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="reservationsModal"
+>
+
+    <div class="modal large-modal">
+
+        <button
+            class="modal-close"
+            onclick="closeModal('reservationsModal')"
+        >
+            ×
+        </button>
+
+        <div class="modal-icon">
+            📋
+        </div>
+
+        <h2>
+            My Bookings
+        </h2>
+
+        <p class="modal-description">
+            Your current ParkEase reservations.
+        </p>
+
+        <div id="reservationsList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-brand">
+        🅿️ Park<span>Ease</span>
+    </div>
+
+    <p>
+        Smart parking made easy for Bengaluru.
+    </p>
+
+    <small>
+        © 2026 ParkEase. All rights reserved.
+    </small>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
